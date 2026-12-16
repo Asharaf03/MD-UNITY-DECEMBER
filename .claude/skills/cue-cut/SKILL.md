@@ -1,9 +1,11 @@
 ---
-name: edit-video-style
-description: Edit a vertical talking-head promo video (snooker shop / Immortal Cue / Snok Room style) in the user's saved house style - text behind the head, word-timed subtitles with glowing highlight words, floating dark UI cards, full-screen motion-graphic scenes, B-roll inserts, punch-in zooms, SFX, original (tone-mapped) colours. Use when the user asks to edit a video "style macam ni / style aku / macam video MD Unity / macam Snok Room".
+name: cue-cut
+description: "Cue Cut" - the user's named video editing style. Edit a vertical talking-head promo video (snooker shop / Immortal Cue / Snok Room style) in the user's saved house style - text behind the head, word-timed subtitles with glowing highlight words, floating dark UI cards, full-screen motion-graphic scenes, B-roll inserts, punch-in zooms, SFX, original (tone-mapped) colours. Use when the user says "Cue Cut" / "style Cue Cut" / "edit guna Cue Cut", or asks to edit a video "style aku / macam video MD Unity / macam Snok Room".
 ---
 
-# Edit video: house style
+# Cue Cut: the user's house video editing style
+
+When the user says **"Cue Cut"** they mean this style. Themes: *Cue Cut Biru* (blue, white MG) and *Cue Cut Gold* (gold, black MG).
 
 The user (Malay speaker, reply in Malay) owns a snooker cue business (Immortal Cue Station, Snok Room). Approved results:
 `output/promo_md_unity_disember_FULL.mp4` (blue theme, white motion-graphic (MG) scenes) and
