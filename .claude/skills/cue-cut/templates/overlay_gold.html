@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=block" rel="stylesheet">
+<style>
+:root{--g1:#FFF1C2;--g2:#F0C766;--g3:#C8922E;--g4:#8A5A14;--gold:#E8B84E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#root{position:absolute;inset:0;font-family:Inter,sans-serif}
+.abs{position:absolute}
+.small{font-family:Inter;font-weight:500;font-size:40px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);white-space:nowrap}
+.big{font-family:Anton;line-height:1;color:#fff;letter-spacing:2px;white-space:nowrap;text-align:center;left:0;right:0;text-shadow:0 8px 30px rgba(0,0,0,.25)}
+.sub{left:0;right:0;text-align:center;font-family:Archivo;font-stretch:125%;font-weight:500;font-size:46px;color:#fff;letter-spacing:1px;
+  text-shadow:0 3px 14px rgba(0,0,0,.8),0 0 30px rgba(0,0,0,.55)}
+.hl{left:0;right:0;text-align:center;font-family:Archivo;font-stretch:125%;font-weight:900;font-size:74px;line-height:1.05;white-space:nowrap;
+  background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 40%,var(--g3) 75%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.2px rgba(255,240,200,.35);
+  filter:drop-shadow(0 0 16px rgba(232,184,78,.7)) drop-shadow(0 4px 10px rgba(0,0,0,.85)) drop-shadow(0 0 30px rgba(0,0,0,.5))}
+.card{background:rgba(16,14,11,.92);border:1.5px solid rgba(232,184,78,.35);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 40px rgba(232,184,78,.12);padding:26px 26px 30px;color:#fff}
+.chead{display:flex;align-items:center;gap:14px;font-weight:700;font-size:32px;margin-bottom:18px}
+.chead .r{margin-left:auto;font-weight:500;font-size:22px;color:rgba(240,210,150,.6)}
+.row{display:flex;align-items:center;gap:16px;background:rgba(255,235,190,.06);border-radius:16px;padding:16px 18px;margin-top:12px;font-size:29px;font-weight:500;position:relative}
+.ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--g2),var(--g3));display:flex;align-items:center;justify-content:center;flex:none;color:#1a1408;font-weight:800;font-size:24px}
+.chk{margin-left:auto;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--g2),var(--g3));display:flex;align-items:center;justify-content:center;flex:none}
+.val{margin-left:auto;font-family:Anton;font-size:44px;letter-spacing:1px;background:linear-gradient(180deg,var(--g1),var(--g2) 50%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mg{inset:0;background:radial-gradient(ellipse at 50% 32%,#2A2215 0%,#14110C 45%,#070605 100%)}
+.label{left:0;right:0;text-align:center;font-family:Inter;font-weight:600;font-size:32px;letter-spacing:12px;color:#D9C69A}
+.serif{font-family:'Playfair Display',serif}
+.mgbig{left:0;right:0;text-align:center;font-family:Anton;font-size:290px;line-height:1.02;white-space:nowrap;
+  background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 38%,var(--g3) 72%,var(--g4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(232,184,78,.35)) drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.lrow{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:20px;background:rgba(255,235,190,.06);margin-top:14px;font-size:31px;font-weight:600;color:#F6EEDC}
+.dcard{background:rgba(255,240,210,.04);border:1.5px solid rgba(232,184,78,.3);border-radius:34px;padding:24px 26px 30px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.pill{display:inline-flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--g2),var(--g3));color:#1a1408;border-radius:22px;padding:18px 30px;font-weight:800;font-size:34px;box-shadow:0 14px 34px rgba(232,184,78,.25)}
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE7A8;box-shadow:0 0 12px 4px rgba(255,210,120,.7)}
+</style></head>
+<body><div id="root"></div>
+<script>
+const W=1080,H=1920;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eb=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const prog=(t,s,d)=>clamp((t-s)/d);
+function env(t,s,e,din=.25,dout=.2){const p=prog(t,s,din);const q=1-prog(t,e-dout,dout);return {p,o:Math.min(eo(p),q)}}
+const root=document.getElementById('root');
+const CHECK='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#1a1408" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const svg=(d,c='#1a1408',s=26)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ pin:'<path d="M12 21s7-7.6 7-12.5A7 7 0 0 0 5 8.5C5 13.4 12 21 12 21z"/><circle cx="12" cy="8.5" r="2.5"/>',
+ food:'<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 4.5-3 8h3v10"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ ball:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',
+ coin:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#1a1408"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M16 14.6c2.8.2 4.8 2 5.3 5.4"/>',
+ phone:'<path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+ lion:'<path d="M12 3c-4 0-7 3-7 7 0 2 1 4 2 5l-1 4h12l-1-4c1-1 2-3 2-5 0-4-3-7-7-7z"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/><path d="M10 14h4"/>',
+};
+const ico=(k,txt)=>`<div class="ico">${txt?txt:svg(I[k])}</div>`;
+
+function words(t,list,x,y,align){let s='';for(const [w,tm] of list){const p=prog(t,tm,.18);if(p<=0)continue;
+  s+=`<span style="display:inline-block;opacity:${eo(p)};transform:translateY(${(1-eo(p))*14}px);margin-right:12px">${w}</span>`}
+  return s?`<div class="abs small" style="top:${y}px;${align}:${x}px">${s}</div>`:''}
+function topWords(t,ts,te,left,right){ if(t<ts||t>te) return ''; const o=1-prog(t,te-.2,.2);
+  return `<div style="opacity:${o}">${words(t,left,80,190,'left')}${right?words(t,right,80,190,'right'):''}</div>`}
+function bigText(t,txt,ts,te,y,size){const e=env(t,ts,te,.22,.25); if(e.o<=0) return '';
+  const sc=1.35-0.35*eo(e.p);
+  return `<div class="abs big" style="top:${y}px;font-size:${size}px;opacity:${e.o};transform:scale(${sc});filter:blur(${(1-eo(e.p))*10}px)">${txt}</div>`}
+function sub(t,txt,ts,te,y=1500){const e=env(t,ts,te,.14,.1); if(e.o<=0) return '';
+  return `<div class="abs sub" style="top:${y}px;opacity:${e.o};transform:translateY(${(1-eo(e.p))*18}px) scale(${.94+.06*eo(e.p)})">${txt}</div>`}
+function hl(t,txt,ts,te,y=1562,size=74){const e=env(t,ts,te,.2,.1); if(e.o<=0) return '';
+  return `<div class="abs hl" style="top:${y}px;font-size:${size}px;opacity:${e.o};transform:scale(${.6+.4*eb(e.p)})">${txt}</div>`}
+function cardWrap(t,ts,te,inner,y=980,w=700){const e=env(t,ts,te,.35,.22); if(e.o<=0) return '';
+  return `<div class="abs card" style="left:${(W-w)/2}px;top:${y}px;width:${w}px;opacity:${e.o};transform:translateY(${(1-eo(e.p))*40}px) scale(${.92+.08*eo(e.p)})">${inner}</div>`}
+function rowIn(t,tm){const p=prog(t,tm-.1,.25);return {p,st:`opacity:${eo(p)};transform:translateY(${(1-eo(p))*16}px)`}}
+const fadeUp=(p,d=30)=>`opacity:${eo(p)};transform:translateY(${(1-eo(p))*d}px)`;
+const popIn=(p,s=.6)=>`opacity:${eo(p)};transform:scale(${s+(1-s)*eb(p)})`;
+function sparkles(t,ts){let s='';for(let k=0;k<16;k++){const x=(k*137.5)%1000+40,y0=300+((k*263)%1100);
+  const ph=((t-ts)*0.35+k*0.13)%1; const y=y0-ph*220; const o=Math.sin(ph*Math.PI)*0.9;
+  s+=`<div class="sparkle" style="left:${x}px;top:${y}px;opacity:${o};transform:scale(${.6+(k%3)*.35})"></div>`}return s}
+function mgWrap(t,ts,te,inner){ if(t<ts||t>=te) return ''; const z=1+(t-ts)*0.012;
+  return `<div class="abs mg">${sparkles(t,ts)}<div style="position:absolute;inset:0;transform:scale(${z})">${inner}</div></div>`}
+function check(t,tm){const p=prog(t,tm,.25);return `<div class="chk" style="${popIn(p)}">${CHECK}</div>`}
+
+/* ---------------- HOOK ---------------- */
+function inviteCard(t){
+  const ts=3.3,te=5.25; const e=env(t,ts,te,.35,.2); if(e.o<=0) return '';
+  const btn=prog(t,4.5,.25);
+  return `<div class="abs card" style="left:150px;top:1050px;width:780px;opacity:${e.o};transform:translateY(${(1-eo(e.p))*-50}px) scale(${.9+.1*eb(e.p)})">
+    <div style="display:flex;gap:22px;align-items:center">
+      <div style="width:120px;height:130px;border-radius:22px;overflow:hidden;background:#fff;text-align:center;flex:none">
+        <div style="background:linear-gradient(135deg,var(--g2),var(--g3));color:#1a1408;font-weight:800;font-size:24px;padding:6px 0">JUMAAT</div>
+        <div style="font-family:Anton;font-size:68px;color:#151515;line-height:1.3">18</div></div>
+      <div style="flex:1"><div style="font-size:24px;color:rgba(240,210,150,.7);font-weight:600">JEMPUTAN · DISEMBER 2026</div>
+        <div style="font-size:38px;font-weight:800;margin-top:6px">Grand Opening Snok Room</div>
+        <div style="font-size:26px;color:rgba(255,255,255,.6);margin-top:4px">Kota Damansara</div></div></div>
+    <div style="display:flex;gap:14px;margin-top:22px">
+      <div style="flex:1;text-align:center;padding:16px;border-radius:16px;background:rgba(255,255,255,.08);font-weight:600;font-size:28px">Mungkin</div>
+      <div style="flex:1;text-align:center;padding:16px;border-radius:16px;font-weight:800;font-size:28px;color:#1a1408;background:linear-gradient(135deg,var(--g2),var(--g3));transform:scale(${1+.08*Math.sin(prog(t,4.5,.4)*Math.PI)})">${btn>0?'Datang ✓':'Datang'}</div></div></div>`;
+}
+/* ---------------- GRAND OPENING MG ---------------- */
+function openingMG(t){
+  const ts=10.3,te=14.62;
+  const logo=prog(t,10.4,.4),lab=prog(t,11.24,.35),big=prog(t,12.98,.3),date=prog(t,13.6,.35);
+  return mgWrap(t,ts,te,`
+    <img class="abs" src="assets/snok_logo_white.png" style="left:${(W-200)/2}px;top:330px;width:200px;filter:drop-shadow(0 0 20px rgba(232,184,78,.4));${popIn(logo,.7)}">
+    <div class="abs label" style="top:600px;${fadeUp(lab,20)}">SNOK ROOM · KOTA DAMANSARA</div>
+    <div class="abs mgbig" style="top:660px;font-size:250px;${popIn(big,.7)}">GRAND<br>OPENING</div>
+    <div class="abs" style="left:0;right:0;top:1230px;text-align:center;${popIn(date,.7)}"><span class="pill">${svg(I.cal,'#1a1408',30)}Jumaat, 18 Disember 2026</span></div>`);
+}
+/* ---------------- HOURS CARD ---------------- */
+function hoursCard(t){
+  const r1=rowIn(t,20.4), r2=rowIn(t,21.9);
+  return cardWrap(t,18.8,23.55,`<div class="chead">${svg(I.clock,'#E8B84E',34)}Waktu operasi<span class="r">Seperti biasa</span></div>
+    <div class="row" style="${r1.st}">${ico('clock')}Buka<span class="val" style="${popIn(prog(t,20.54,.25),.7)}">10:00 PAGI</span></div>
+    <div class="row" style="${r2.st}">${ico('clock')}Tutup<span class="val" style="${popIn(prog(t,22.74,.25),.7)}">1:00 PAGI</span></div>`);
+}
+/* ---------------- LOCATION CARD ---------------- */
+function locCard(t){
+  const r1=rowIn(t,32.1),r2=rowIn(t,33.1),r3=rowIn(t,33.8);
+  return cardWrap(t,30.1,34.82,`<div class="chead">${svg(I.pin,'#E8B84E',34)}Snok Room Kota Damansara</div>
+    <div class="row" style="${r1.st}">${ico('pin')}Dalam Giant Hypermarket${check(t,32.6)}</div>
+    <div class="row" style="${r2.st}">${ico('food')}Sebelah KFC${check(t,33.6)}</div>
+    <div class="row" style="${r3.st};font-size:23px;color:rgba(255,255,255,.6)">Lot F16-F19, Jalan PJU 5/1, Kota Damansara</div>`,960);
+}
+/* ---------------- EVENTS MG ---------------- */
+function eventsMG(t){
+  const ts=34.8,te=41.6;
+  const lab=prog(t,34.86,.35),q=prog(t,35.1,.3),b1=prog(t,36.02,.3),b2=prog(t,38.48,.3),b3=prog(t,39.64,.3);
+  const bigTxt = b3>0?'GRAND<br>OPENING': b2>0?'LION<br>DANCE': b1>0?'MAKAN<br>MAKAN':'APA ADA?';
+  const bp = b3>0?b3: b2>0?b2: b1>0?b1:q;
+  const items=[['food','Makan-makan',36.02],['lion','Lion dance',38.48],['star','Grand opening',39.64]];
+  let li='';items.forEach(([k,n,tm])=>{const p=prog(t,tm,.3); li+=`<div class="lrow" style="${fadeUp(p,16)}">${ico(k)}${n}${check(t,tm+.2)}</div>`});
+  return mgWrap(t,ts,te,`
+    <div class="abs label" style="top:430px;${fadeUp(lab,20)}">JUMAAT · 18 DISEMBER</div>
+    <div class="abs mgbig" style="top:490px;font-size:${bigTxt.includes('<br>')?230:270}px;${popIn(bp,.75)}">${bigTxt}</div>
+    <div class="abs dcard" style="left:150px;width:780px;top:1020px">${li}</div>`);
+}
+/* ---------------- MINI GAME CARD ---------------- */
+function gameCard(t){
+  const steps=[['target','Tembak bola merah',53.64],['coin','Bola atas duit',55.76],['star','Masuk? Duit tu kau punya!',59.04]];
+  let r='';steps.forEach(([k,n,tm],i)=>{const ri=rowIn(t,tm); if(ri.p<=0) return;
+    r+=`<div class="row" style="${ri.st}">${ico(null,i+1)}${n}${i==2?check(t,tm+.3):''}</div>`});
+  return cardWrap(t,51.9,60.55,`<div class="chead">${svg(I.ball,'#E8B84E',34)}Contoh mini game<span class="r">Grand opening</span></div>${r}`,250,760);
+}
+/* ---------------- TIME MG ---------------- */
+function timeMG(t){
+  const ts=64.0,te=71.62;
+  const lab=prog(t,64.1,.35),q=prog(t,66.18,.3),big=prog(t,68.6,.3),c=prog(t,66.62,.35),c2=prog(t,70.54,.3);
+  return mgWrap(t,ts,te,`
+    <div class="abs label" style="top:520px;${fadeUp(lab,20)}">JUMAAT · 18 DISEMBER</div>
+    <div class="abs mgbig" style="top:580px;${big>0?popIn(big,.7):popIn(q,.7)}">${big>0?'2:30 PTG':'START?'}</div>
+    <div class="abs dcard" style="left:150px;width:780px;top:1000px">
+      <div class="lrow" style="${fadeUp(c,16)}">${ico('cal')}Selepas solat Jumaat${check(t,67.6)}</div>
+      <div class="lrow" style="${fadeUp(prog(t,68.6,.3),16)}">${ico('clock')}Lebih kurang 2:30 petang${check(t,68.9)}</div>
+      <div class="lrow" style="${fadeUp(c2,16)}">${ico('users')}Datang ramai-ramai!${check(t,70.9)}</div></div>`);
+}
+/* ---------------- END CARD ---------------- */
+function endCard(t){
+  const ts=85.6,te=89.2;
+  const a=prog(t,85.65,.4),b=prog(t,85.9,.35),c=prog(t,86.2,.35),d=prog(t,86.5,.35),e=prog(t,86.8,.35),f=prog(t,87.1,.35);
+  return mgWrap(t,ts,te,`
+    <img class="abs" src="assets/snok_logo_white.png" style="left:${(W-180)/2}px;top:250px;width:180px;filter:drop-shadow(0 0 20px rgba(232,184,78,.4));${popIn(a,.7)}">
+    <div class="abs mgbig" style="top:500px;font-size:210px;${popIn(b,.7)}">GRAND<br>OPENING</div>
+    <div class="abs label" style="top:950px;${fadeUp(c,20)}">SNOK ROOM · KOTA DAMANSARA</div>
+    <div class="abs" style="left:0;right:0;top:1030px;text-align:center;${popIn(d,.8)}"><span class="pill">${svg(I.cal,'#1a1408',30)}Jumaat, 18 Dis · 2:30 PTG</span></div>
+    <div class="abs dcard" style="left:140px;width:800px;top:1180px;padding:18px 26px 26px;${fadeUp(e,30)}">
+      <div class="lrow" style="font-size:25px">${ico('pin')}<span>Lot F16-F19, Giant Hypermarket Kota Damansara<br><span style="color:rgba(255,255,255,.55);font-weight:500">Sebelah KFC</span></span></div>
+      <div class="lrow" style="font-size:27px">${ico('phone')}+60 13-367 6133</div></div>
+    <div class="abs" style="left:0;right:0;top:1560px;text-align:center;font-size:26px;color:rgba(240,210,150,.7);font-weight:600;letter-spacing:4px;${fadeUp(f,16)}">JUMPA KORANG DEKAT SANA!</div>`);
+}
+
+/* ---------------- LAYERS ---------------- */
+function back(t){
+  return bigText(t,'18 DISEMBER',0.0,3.3,600,210)
+       + bigText(t,'JUMAAT',25.72,28.0,600,270)
+       + bigText(t,'MINI GAMES',44.12,45.72,600,220)
+       + bigText(t,'SNOK ROOM',80.36,82.75,600,230);
+}
+function front(t){
+  let s='';
+  // hook
+  s+=topWords(t,0,3.3,[['okay',0.0],['guys',0.82]],[['jatuh hari',2.80]]);
+  s+=sub(t,'BETUL TAK GUYS?',4.2,5.25,1500);
+  s+=inviteCard(t);
+  s+=sub(t,'AKU NAK BAGITAHU KORANG',5.34,6.45); s+=hl(t,'18 DISEMBER',6.5,7.95);
+  s+=sub(t,'DEKAT',7.36,7.95);
+  s+=sub(t,'SNOK ROOM',8.0,10.25,1150); s+=hl(t,'KOTA DAMANSARA',8.48,10.25,1212,66);
+  s+=openingMG(t);
+  s+=sub(t,'SO UNTUK GRAND OPENING NI',14.7,16.5); s+=hl(t,'APA YANG KITA ADA?',16.54,17.6,1500,66);
+  s+=sub(t,'GRAND OPENING',17.68,18.75,1500);
+  s+=sub(t,'KEDAI BUKA SEPERTI BIASA',18.8,20.3,1560);
+  s+=hoursCard(t);
+  s+=topWords(t,24.4,28.0,[['tetapi',24.44],['untuk',25.2],['hari',25.56]],[['ni',26.42]]);
+  s+=sub(t,'SELEPAS SOLAT JUMAAT',26.92,28.0);
+  s+=sub(t,'KORANG BOLEH DATANG',28.02,29.9); s+=hl(t,'RAMAI-RAMAI',28.92,29.9);
+  s+=locCard(t);
+  s+=eventsMG(t);
+  s+=sub(t,'KORANG BOLEH DATANG',42.06,43.0); s+=hl(t,'SEBAB APA?',42.86,43.46,1562);
+  s+=topWords(t,43.48,45.72,[['kita',43.48],['ada',43.74],['buat',43.96]],[['untuk korang',44.88]]);
+  s+=sub(t,'TERBUKA UNTUK',45.74,47.9,1150); s+=hl(t,'ORANG LUAR',46.9,47.9,1212);
+  s+=sub(t,'TAK ADA MASALAH',47.98,49.95,1150); s+=hl(t,'PEREMPUAN',48.6,49.18,1212); s+=hl(t,'LELAKI',49.2,49.95,1212);
+  s+=sub(t,'NAK MAIN MINI GAMES',50.0,51.0); s+=hl(t,'KITA BOLEH!',51.3,51.9);
+  s+=gameCard(t);
+  s+=sub(t,'KAU AMBIL DUIT TU',59.0,59.7,1500); s+=hl(t,'DUIT KAU!',59.7,60.6,1500,90);
+  s+=sub(t,'MACAM-MACAM',60.62,63.7,1150); s+=hl(t,'MINI GAMES LAGI',61.9,63.7,1212,66);
+  s+=timeMG(t);
+  s+=sub(t,'CUSTOMER',71.82,75.0,1150); s+=hl(t,'IMMORTAL CUE',73.72,75.0,1212);
+  s+=sub(t,'CUSTOMER',75.08,77.5,1150); s+=hl(t,'SNOK ROOM',76.92,77.5,1212);
+  s+=sub(t,'KAKI-KAKI SANA SEMUA',78.4,79.72);
+  s+=topWords(t,79.7,82.75,[['kau',79.76],['datang',79.9],['je',80.22]],[['18 dis',81.7]]);
+  s+=sub(t,'KITA JUMPA KORANG',82.8,84.7); s+=hl(t,'DEKAT SANA!',83.76,84.7);
+  s+=hl(t,"LET'S GO!",84.74,85.62,1500,96);
+  s+=endCard(t);
+  return s;
+}
+window.renderAt=(t,layer)=>{root.innerHTML = layer==='back'?back(t):front(t); return root.innerHTML.length;};
+</script></body></html>

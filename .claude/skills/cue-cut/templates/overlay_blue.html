@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#root{position:absolute;inset:0;font-family:Inter,sans-serif}
+.abs{position:absolute}
+.small{font-family:Inter;font-weight:500;font-size:40px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.45);white-space:nowrap}
+.big{font-family:Anton;line-height:1;color:#fff;letter-spacing:2px;white-space:nowrap;text-align:center;left:0;right:0}
+.sub{left:0;right:0;text-align:center;font-family:Archivo;font-stretch:125%;font-weight:500;font-size:46px;color:#fff;letter-spacing:1px;
+  text-shadow:0 3px 14px rgba(0,0,0,.75),0 0 30px rgba(0,0,0,.5)}
+.hl{left:0;right:0;text-align:center;font-family:Archivo;font-stretch:125%;font-weight:900;font-size:74px;line-height:1.05;
+  background:linear-gradient(180deg,#7FB2FF 0%,#2F7BFF 45%,#1449E0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.35);
+  filter:drop-shadow(0 0 16px rgba(40,110,255,.8)) drop-shadow(0 4px 10px rgba(0,0,0,.85)) drop-shadow(0 0 30px rgba(0,0,0,.5))}
+.card{background:rgba(20,24,32,.92);border:1px solid rgba(255,255,255,.09);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:26px 26px 30px;color:#fff}
+.chead{display:flex;align-items:center;gap:14px;font-weight:700;font-size:32px;margin-bottom:18px}
+.chead .r{margin-left:auto;font-weight:500;font-size:22px;color:rgba(255,255,255,.45)}
+.row{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.055);border-radius:16px;padding:16px 18px;margin-top:12px;font-size:28px;font-weight:500;position:relative}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.chk{margin-left:auto;width:38px;height:38px;border-radius:50%;background:#22C55E;display:flex;align-items:center;justify-content:center}
+.chip{margin-left:auto;border-radius:12px;padding:6px 16px;font-weight:700;font-size:26px}
+.mg{inset:0;background:radial-gradient(ellipse at 50% 30%,#FFFFFF 0%,#EEF1F6 55%,#DDE3EC 100%)}
+.label{left:0;right:0;text-align:center;font-family:Inter;font-weight:600;font-size:34px;letter-spacing:12px;color:#2A2F3A}
+.mgbig{left:0;right:0;text-align:center;font-family:Anton;font-size:300px;line-height:1;white-space:nowrap;
+  background:linear-gradient(180deg,#5C9BFF 0%,#2468F2 50%,#0F3FD0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 22px rgba(30,90,255,.45))}
+.lcard{background:#fff;border-radius:34px;box-shadow:0 30px 70px rgba(30,40,70,.18);padding:26px}
+.lrow{display:flex;align-items:center;gap:18px;padding:18px 20px;border-radius:20px;background:#F3F5F9;margin-top:14px;font-size:30px;font-weight:600;color:#151922}
+.num{width:44px;height:44px;border-radius:12px;background:#2F6BFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px}
+.pill{display:inline-flex;align-items:center;gap:14px;background:#1C2130;color:#fff;border-radius:22px;padding:18px 28px;font-weight:600;font-size:34px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.notif{width:700px;background:rgba(28,32,42,.93);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:20px 24px;display:flex;gap:18px;align-items:center;color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.av{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#4F8DFF,#1449E0);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;flex:none}
+.bub{max-width:560px;padding:18px 24px;border-radius:26px;font-size:30px;font-weight:500;line-height:1.3}
+</style></head>
+<body><div id="root"></div>
+<script>
+const W=1080,H=1920;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const eb=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const prog=(t,s,d)=>clamp((t-s)/d);
+function env(t,s,e,din=.25,dout=.2){const p=prog(t,s,din);const q=1-prog(t,e-dout,dout);return {p,o:Math.min(eo(p),q)}}
+const root=document.getElementById('root');
+const CHECK='<svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const XMARK='<svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const PIN='<svg width="40" height="40" viewBox="0 0 24 24" fill="#2F6BFF"><path d="M12 2C8 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const GIFT='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S9.5 3 7.5 4.5 9 8 12 8zm0 0s2.5-5 4.5-3.5S15 8 12 8z"/></svg>';
+const TAG='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="#fff"/></svg>';
+const CHAT='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>';
+
+function words(t,list,x,y,align){let s='';for(const [w,tm] of list){const p=prog(t,tm,.18);if(p<=0)continue;
+  s+=`<span style="display:inline-block;opacity:${eo(p)};transform:translateY(${(1-eo(p))*14}px);margin-right:12px">${w}</span>`}
+  return s?`<div class="abs small" style="top:${y}px;${align}:${x}px">${s}</div>`:''}
+function topWords(t,ts,te,left,right){ if(t<ts||t>te) return ''; const o=1-prog(t,te-.2,.2);
+  return `<div style="opacity:${o}">${words(t,left,80,190,'left')}${right?words(t,right,80,190,'right'):''}</div>`}
+function bigText(t,txt,ts,te,y,size){const e=env(t,ts,te,.22,.25); if(e.o<=0) return '';
+  const sc=1.35-0.35*eo(e.p);
+  return `<div class="abs big" style="top:${y}px;font-size:${size}px;opacity:${e.o};transform:scale(${sc});filter:blur(${(1-eo(e.p))*10}px)">${txt}</div>`}
+function sub(t,txt,ts,te,y=1500){const e=env(t,ts,te,.14,.1); if(e.o<=0) return '';
+  return `<div class="abs sub" style="top:${y}px;opacity:${e.o};transform:translateY(${(1-eo(e.p))*18}px) scale(${.94+.06*eo(e.p)})">${txt}</div>`}
+function hl(t,txt,ts,te,y=1562,size=74){const e=env(t,ts,te,.2,.1); if(e.o<=0) return '';
+  return `<div class="abs hl" style="top:${y}px;font-size:${size}px;opacity:${e.o};transform:scale(${.6+.4*eb(e.p)})">${txt}</div>`}
+function cardWrap(t,ts,te,inner,y=980,w=680){const e=env(t,ts,te,.35,.22); if(e.o<=0) return '';
+  return `<div class="abs card" style="left:${(W-w)/2}px;top:${y}px;width:${w}px;opacity:${e.o};transform:translateY(${(1-eo(e.p))*40}px) scale(${.92+.08*eo(e.p)})">${inner}</div>`}
+function rowIn(t,tm){const p=prog(t,tm-.1,.25);return {p,st:`opacity:${eo(p)};transform:translateY(${(1-eo(p))*16}px)`}}
+function mgWrap(t,ts,te,inner){ if(t<ts||t>=te) return ''; const z=1+(t-ts)*0.012;
+  return `<div class="abs mg"><div style="position:absolute;inset:0;transform:scale(${z})">${inner}</div></div>`}
+const fadeUp=(p,d=30)=>`opacity:${eo(p)};transform:translateY(${(1-eo(p))*d}px)`;
+const popIn=(p,s=.6)=>`opacity:${eo(p)};transform:scale(${s+(1-s)*eb(p)})`;
+
+/* ---------------- HOOK ---------------- */
+function notifs(t){
+  const ts=4.84,te=6.72; if(t<ts-.1||t>te) return '';
+  const list=[['Bang, promo bila?',4.84,-40,-3],['Ada promo Disember tak bang?',5.34,50,2],['Cue murah ada?',5.72,-30,-2],['Bang, bagi diskaun la!',5.96,40,3]];
+  const out=1-prog(t,te-.2,.2); let s='';
+  list.forEach(([m,tm,dx,rot],k)=>{const p=prog(t,tm,.25); if(p<=0) return;
+    s+=`<div class="abs notif" style="left:${(W-700)/2+dx}px;top:${720+k*150}px;opacity:${eo(p)*out};transform:translateY(${(1-eo(p))*-60}px) rotate(${rot*eo(p)}deg) scale(${.85+.15*eb(p)})">
+      <div class="av">IC</div><div style="flex:1"><div style="display:flex;font-size:22px;color:rgba(255,255,255,.55);font-weight:600"><span>DM baru</span><span style="margin-left:auto">sekarang</span></div>
+      <div style="font-size:31px;font-weight:600;margin-top:4px">${m}</div></div></div>`});
+  return s;
+}
+function strikeCard(t){
+  const rows=[['Kayu','RM99',15.82],['Kayu','RM77',16.88]];
+  let r='';
+  for(const [n,pr,tm] of rows){const sp=prog(t,tm,.25);
+    r+=`<div class="row"><span style="color:rgba(255,255,255,.7)">${n}</span><span style="font-family:Anton;font-size:44px;margin-left:10px;letter-spacing:1px;opacity:${1-.5*eo(sp)}">${pr}</span>
+      <div style="position:absolute;left:18px;top:50%;height:5px;border-radius:3px;background:#EF4444;width:${eo(sp)*250}px"></div>
+      <div class="chk" style="background:#EF4444;transform:scale(${eb(sp)});opacity:${sp>0?1:0}">${XMARK}</div></div>`}
+  return cardWrap(t,15.3,18.15,`<div class="chead">${TAG}Promo kali ni?<span class="r">Disember</span></div>${r}`);
+}
+function prevPromoMG(t){
+  const ts=9.0,te=13.78;
+  const lab=prog(t,9.06,.35),big=prog(t,9.3,.3),c1=prog(t,10.8,.35),c2=prog(t,12.24,.35),p1=prog(t,11.14,.3),p2=prog(t,12.58,.3);
+  const card=(p,pp,price,x)=>`<div class="abs lcard" style="left:${x}px;top:1010px;width:380px;text-align:center;${fadeUp(p,60)}">
+     <div style="font-size:30px;color:#7A8394;font-weight:600">Promo lepas</div>
+     <div style="font-size:40px;font-weight:700;color:#151922;margin-top:8px">Kayu</div>
+     <div style="font-family:Anton;font-size:120px;color:#151922;line-height:1.1;${popIn(pp)}">${price}</div>
+     <div style="display:inline-block;margin-top:10px;background:#E8ECF3;color:#5B6475;border-radius:14px;padding:8px 18px;font-size:24px;font-weight:600">Dah lepas</div></div>`;
+  return mgWrap(t,ts,te,`
+    <div class="abs label" style="top:560px;${fadeUp(lab,20)}">PROMO SEBELUM NI</div>
+    <div class="abs mgbig" style="top:640px;font-size:205px;${popIn(big,.7)}">INGAT TAK?</div>
+    ${card(c1,p1,'RM99',120)}${card(c2,p2,'RM77',580)}`);
+}
+/* ---------------- PRODUCT (from sample, +23.9) ---------------- */
+function priceMG(t){
+  const ts=27.45,te=31.05;
+  const lab=prog(t,27.52,.35),big=prog(t,28.68,.3),card=prog(t,27.65,.45),pill=prog(t,30.02,.3),pre=prog(t,27.56,.3);
+  const bigP=big>0?big:pre;
+  return mgWrap(t,ts,te,`
+    <div class="abs label" style="top:560px;${fadeUp(lab,20)}">${big>0?'PROMO DISEMBER':'MD UNITY 6 SPLICE'}</div>
+    <div class="abs mgbig" style="top:620px;${popIn(bigP,.7)}">${big>0?'RM399':'HARGA?'}</div>
+    <div class="abs lcard" style="left:150px;width:780px;top:1030px;display:flex;gap:26px;align-items:center;${fadeUp(card,60)}">
+      <img src="assets/thumb.jpg" style="width:150px;height:150px;border-radius:22px;object-fit:cover">
+      <div style="flex:1"><div style="font-weight:700;font-size:38px;color:#151922">MD Unity 6 Splice</div>
+        <div style="font-size:26px;color:#7A8394;margin-top:6px">Handmade · 3/4 jointed · Extension</div>
+        <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+          <span style="font-size:28px;color:#9AA3B2">Harga promo</span>
+          <span style="background:#2F6BFF;color:#fff;border-radius:14px;padding:8px 18px;font-weight:700;font-size:30px;display:inline-block;${popIn(big)}">RM399</span></div></div></div>
+    <div class="abs" style="left:0;right:0;top:1330px;text-align:center;${popIn(pill,.8)}"><span class="pill"><span style="width:16px;height:16px;border-radius:50%;background:#22C55E;display:inline-block"></span>Sahaja</span></div>`);
+}
+function colourCard(t){
+  const rows=[['Biru','#2563EB',33.76],['Hijau','#16A34A',34.38],['Coklat','#8B5A2B',34.82]];
+  let r='';for(const [n,c,tm] of rows){const ri=rowIn(t,tm); if(ri.p<=0) continue; const cp=prog(t,tm+.18,.22);
+    r+=`<div class="row" style="${ri.st}"><div class="sw" style="background:${c}"></div>${n}<div class="chk" style="transform:scale(${eb(cp)});opacity:${cp>0?1:0}">${CHECK}</div></div>`}
+  const sel=prog(t,32.84,.3);
+  return cardWrap(t,31.65,35.22,`<div class="chead">${TAG}Pilih warna splicing<span class="r">MD Unity 6</span></div>
+    <div class="row" style="background:rgba(47,123,255,${.9*eo(sel)});opacity:${.35+.65*eo(sel)}"><span style="font-size:26px">Korang boleh pilih sendiri</span></div>${r}`);
+}
+/* ---------------- FREE GIFTS ---------------- */
+function giftCard(t){
+  const chip=(tp,tg,pr)=>{const a=prog(t,tp,.25),g=prog(t,tg,.3);
+    if(a<=0) return '';
+    return g>0?`<span class="chip" style="background:#22C55E;color:#fff;${popIn(g)}">PERCUMA</span>`
+              :`<span class="chip" style="background:rgba(255,255,255,.12);color:#fff;${popIn(a)}">${pr}</span>`};
+  const pulse=(tm)=>{const d=t-tm; return (d>0&&d<.6)?`box-shadow:0 0 0 3px rgba(47,123,255,${.9*(1-d/.6)});`:''};
+  const r1=rowIn(t,47.6), r2=rowIn(t,56.38);
+  let r=`<div class="row" style="${r1.st};${pulse(59.74)}">📦&#xFE0E;<span style="font-size:0"></span>Box PU Leather${chip(49.08,51.46,'RM180')}</div>`;
+  r=r.replace('📦&#xFE0E;<span style="font-size:0"></span>','<span class="sw" style="background:#C8A27A;border-radius:10px"></span>');
+  if(r2.p>0) r+=`<div class="row" style="${r2.st};${pulse(61.06)}"><span class="sw" style="background:#111;border-radius:10px"></span>Extension 6 inch${chip(58.52,61.6,'RM39')}</div>`;
+  return cardWrap(t,47.45,62.88,`<div class="chead">${GIFT}Free dengan set ni<span class="r">Promo Disember</span></div>${r}`);
+}
+function sumMG(t){
+  const ts=62.88,te=66.95;
+  const lab=prog(t,62.95,.35),q=prog(t,64.9,.3),big=prog(t,65.82,.3),pill=prog(t,66.56,.25);
+  const items=[['MD Unity 6 Splice','',63.0],['Box PU Leather','RM180',63.5],['Extension 6 inch','RM39',64.0]];
+  let rows='';items.forEach(([n,p,tm],k)=>{const pr=prog(t,tm,.3); rows+=`<div class="lrow" style="${fadeUp(pr,20)}"><div class="num">${k+1}</div>${n}<span style="margin-left:auto;color:#7A8394">${p}</span></div>`});
+  return mgWrap(t,ts,te,`
+    <div class="abs label" style="top:520px;${fadeUp(lab,20)}">KALAU CAMPUR SEMUA</div>
+    <div class="abs mgbig" style="top:580px;${big>0?popIn(big,.7):popIn(q,.7)}">${big>0?'RM500+':'BERAPA?'}</div>
+    <div class="abs lcard" style="left:150px;width:780px;top:990px;padding:18px 26px 30px">${rows}</div>
+    <div class="abs" style="left:0;right:0;top:1400px;text-align:center;${popIn(pill,.8)}"><span class="pill">Betul tak?</span></div>`);
+}
+/* ---------------- BRANCH CHAT ---------------- */
+function chatCard(t){
+  const b1=prog(t,75.44,.25),b2=prog(t,76.86,.25),b3=prog(t,78.26,.3),b4=prog(t,79.72,.3);
+  const bub=(p,txt,me)=>p<=0?'':`<div style="display:flex;justify-content:${me?'flex-end':'flex-start'};margin-top:14px;${fadeUp(p,14)}">
+     <div class="bub" style="background:${me?'#2F6BFF':'rgba(255,255,255,.1)'};${me?'border-bottom-right-radius:8px':'border-bottom-left-radius:8px'}">${txt}</div></div>`;
+  const ck=b4<=0?'':`<div class="row" style="${fadeUp(b4,14)}">Promo sama di semua cawangan<div class="chk" style="${popIn(prog(t,79.9,.25))}">${CHECK}</div></div>`;
+  return cardWrap(t,75.3,80.95,`<div class="chead">${CHAT}Soalan member<span class="r">Immortal Cue</span></div>
+    ${bub(b1,'Bang, cawangan sana ada promo ni tak?',false)}${bub(b2,'Kat sini ada tak?',false)}${bub(b3,'Semua cawangan ada!',true)}${ck}`,900,720);
+}
+/* ---------------- OUTRO ---------------- */
+function outroMG(t){
+  const ts=81.0,te=86.62;
+  const lab=prog(t,81.1,.35),q=prog(t,81.3,.3),big=prog(t,83.52,.3),card=prog(t,84.08,.4);
+  const it=[['MD Unity 6 Splice',84.5],['Box PU Leather',84.9],['Extension 6 inch',85.3]];
+  let li='';it.forEach(([n,tm])=>{const p=prog(t,tm,.25); li+=`<div class="lrow" style="${fadeUp(p,16)}">${n}<div class="chk" style="${popIn(prog(t,tm+.15,.25))}">${CHECK}</div></div>`});
+  return mgWrap(t,ts,te,`
+    <div class="abs label" style="top:470px;${fadeUp(lab,20)}">MANA NAK DAPATKAN?</div>
+    <div class="abs mgbig" style="top:530px;font-size:${big>0?200:260}px;${big>0?popIn(big,.7):popIn(q,.7)}">${big>0?'SEMUA<br>CAWANGAN':'DI MANA?'}</div>
+    <div class="abs lcard" style="left:140px;width:800px;top:1000px;${fadeUp(card,60)}">
+      <div style="display:flex;align-items:center;gap:16px">${PIN}<div><div style="font-size:40px;font-weight:800;color:#151922">Immortal Cue Station</div>
+      <div style="font-size:26px;color:#7A8394;margin-top:4px">Cawangan berdekatan dengan korang</div></div>
+      <span style="margin-left:auto;background:#2F6BFF;color:#fff;border-radius:14px;padding:10px 18px;font-weight:800;font-size:30px">RM399</span></div>
+      ${li}</div>`);
+}
+function endCard(t){
+  const ts=89.3,te=91.4;
+  const a=prog(t,89.35,.3),b=prog(t,89.5,.3),c=prog(t,89.75,.35),d=prog(t,90.0,.35);
+  return mgWrap(t,ts,te,`
+    <div class="abs label" style="top:560px;${fadeUp(a,20)}">PROMO DISEMBER</div>
+    <div class="abs mgbig" style="top:620px;${popIn(b,.7)}">RM399</div>
+    <div class="abs" style="left:0;right:0;top:960px;text-align:center;font-size:34px;font-weight:600;color:#2A2F3A;line-height:1.5;${fadeUp(c,20)}">MD Unity 6 Splice<br><span style="color:#7A8394;font-weight:500">+ Box PU Leather + Extension 6 inch</span></div>
+    <div class="abs" style="left:0;right:0;top:1150px;text-align:center;${popIn(d,.8)}"><span class="pill">${PIN.replace('#2F6BFF','#5C9BFF').replace('40','34').replace('40','34')}Di semua cawangan Immortal Cue Station</span></div>`);
+}
+
+/* ---------------- LAYERS ---------------- */
+function back(t){
+  return bigText(t,'DISEMBER',0.12,4.78,470,250)
+       + bigText(t,'MD UNITY',25.56,27.45,490,260)
+       + bigText(t,'HANDMADE',40.4,41.6,650,235)
+       + bigText(t,'RM399',69.56,71.8,520,330)
+       + bigText(t,'IMMORTAL CUE',87.52,89.3,500,170);
+}
+function front(t){
+  let s='';
+  // hook
+  s+=topWords(t,0.0,4.78,[['bulan',0.05]],[['ni',1.68]]);
+  s+=sub(t,'KAU PUNYA LAH...',2.22,4.78);
+  s+=notifs(t);
+  s+=sub(t,'KAU TANYA',4.84,6.72,1560); s+=hl(t,'PROMO SANA SINI',5.34,6.72,1622,70);
+  s+=sub(t,'KITA DAH BUAT',6.72,8.95); s+=hl(t,'BEBERAPA PROMO',7.3,8.95);
+  s+=prevPromoMG(t);
+  s+=sub(t,'TAPI KALI NI',13.86,15.3);
+  s+=strikeCard(t); s+=hl(t,'BUKAN!',15.4,18.15,1500,90);
+  s+=sub(t,'BUDGET BAWAH',18.22,20.4); s+=hl(t,'RM500',19.52,20.4);
+  s+=sub(t,'SET',20.44,21.5); s+=hl(t,'BEGINNER',20.72,21.5);
+  s+=sub(t,'KALAU KORANG NAK BELI',21.58,22.82);
+  s+=sub(t,'KITA BAGI',22.86,23.98); s+=hl(t,'YANG NI',23.44,23.98);
+  // product
+  s+=topWords(t,23.98,27.45,[['okay',24.06],['depan',24.70],['aku',25.02],['ada',25.40]],[['6 splice',26.46]]);
+  s+=priceMG(t);
+  s+=sub(t,'KAT SINI SPLICING TU',31.2,32.35);
+  s+=sub(t,'KORANG BOLEH',32.35,33.6); s+=hl(t,'PILIH',32.84,33.6);
+  s+=colourCard(t);
+  s+=sub(t,'SPLICING DIA',35.26,36.98,1150); s+=hl(t,'6 SPLICE',35.78,36.98,1212);
+  s+=sub(t,'SIAP DENGAN',37.02,38.72,1150); s+=hl(t,'EXTENSION',37.68,38.72,1212);
+  s+=topWords(t,39.3,41.6,[['3/4',39.35],['jointed',39.55]],[['handmade',40.4]]);
+  s+=sub(t,'HANDMADE ARROW',41.62,43.4,1150); s+=hl(t,'YANG CANTIK',42.32,43.4,1212);
+  // gifts
+  s+=sub(t,'LEPAS TU KITA BAGI',44.08,45.92); s+=hl(t,'SEKALI',45.06,45.92);
+  s+=sub(t,'BOX',46.0,47.43,1150); s+=hl(t,'PU LEATHER',46.38,47.43,1212);
+  s+=giftCard(t);
+  s+=sub(t,'TAPI KITA BAGI SEKALI',50.18,51.18);
+  s+=sub(t,'UNTUK',51.2,52.3); s+=hl(t,'PROMO DISEMBER',51.46,52.3);
+  s+=sub(t,'TAK LUPA JUGA',52.36,54.3);
+  s+=sub(t,'KITA BAGI SEKALI DENGAN',54.34,56.3);
+  s+=hl(t,'EXTENSION 6 INCH',56.38,58.1,1500);
+  s+=sub(t,'YANG NI',58.16,59.7); s+=hl(t,'RM39',58.52,59.7);
+  s+=sumMG(t);
+  // final price
+  s+=topWords(t,67.1,71.8,[['tapi',67.12],['promo',67.62],['disember',67.84]],[['sahaja!',70.88]]);
+  s+=sub(t,'KORANG AMBIL DENGAN AKU',68.5,69.5);
+  s+=sub(t,'DI SEMUA CAWANGAN',71.84,73.74); s+=hl(t,'IMMORTAL CUE STATION',72.54,73.74,1562,58);
+  s+=sub(t,'SAMA SAHAJA',73.78,75.25); s+=hl(t,'PROMO NI ADA',74.24,75.25);
+  s+=chatCard(t);
+  s+=sub(t,'SEMUA CAWANGAN',78.26,79.7,1500);
+  // outro
+  s+=outroMG(t);
+  s+=topWords(t,86.62,89.3,[['ingat',86.92],['cue,',87.04],['ingat',87.28]],[["let's go!",88.08]]);
+  s+=endCard(t);
+  return s;
+}
+window.renderAt=(t,layer)=>{root.innerHTML = layer==='back'?back(t):front(t); return root.innerHTML.length;};
+</script></body></html>
